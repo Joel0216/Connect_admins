@@ -123,13 +123,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             for (const [endpoint, elementId] of Object.entries(endpoints)) {
                 const response = await fetch(endpoint, { headers });
-                if (response.ok) {
-                    const data = await response.json();
+                if (!response.ok) {
+                    console.error(`Error al obtener datos de ${endpoint}: ${response.statusText}`);
                     const countElement = document.getElementById(elementId);
-                    if (countElement) {
-                        const count = Array.isArray(data) ? data.length : 0;
-                        countElement.textContent = count;
-                    }
+                    if (countElement) countElement.textContent = 'Error';
+                    continue; // Continuar con el siguiente endpoint
+                }
+                const data = await response.json();
+                const countElement = document.getElementById(elementId);
+                if (countElement) {
+                    // Asumimos que la API puede devolver un array o un objeto con una propiedad 'total' o 'count'
+                    const count = Array.isArray(data) ? data.length : (data.total || data.count || 0);
+                    countElement.textContent = count;
                 }
             }
             // Una vez actualizadas las tarjetas, actualizamos el gráfico
@@ -193,17 +198,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fetchNotes = async () => {
         if (!notesContainer) return;
-        const response = await fetch('/api/notes', { headers: { 'Authorization': `Bearer ${token}` } });
-        if (response.ok) {
+        try {
+            const response = await fetch('/api/notes', { headers: { 'Authorization': `Bearer ${token}` } });
+            if (!response.ok) {
+                throw new Error(`Error al obtener notas: ${response.statusText}`);
+            }
             const notes = await response.json();
             notesContainer.innerHTML = notes.map(note => `
                 <p class="mb-1">
-                    <strong class="text-primary">${note.author.split('@')[0]}</strong>: ${note.text}
+                    <strong class="text-primary">${note.author ? note.author.split('@')[0] : 'Anónimo'}</strong>: ${note.text}
                     <br>
                     <small class="text-muted">${new Date(note.timestamp).toLocaleString()}</small>
                 </p>
             `).join('');
             notesContainer.scrollTop = notesContainer.scrollHeight; // Auto-scroll al final
+        } catch (error) {
+            console.error(error);
+            if (notesContainer) notesContainer.innerHTML = '<p class="text-danger">No se pudieron cargar las notas.</p>';
         }
     };
 
@@ -212,13 +223,20 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const text = noteInput.value.trim();
             if (text) {
-                await fetch('/api/notes', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ text })
-                });
-                noteInput.value = '';
-                fetchNotes(); // Recargar notas
+                try {
+                    const response = await fetch('/api/notes', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify({ text })
+                    });
+                    if (!response.ok) {
+                        throw new Error('No se pudo guardar la nota.');
+                    }
+                    noteInput.value = '';
+                    fetchNotes(); // Recargar notas
+                } catch (error) {
+                    console.error('Error al guardar la nota:', error);
+                }
             }
         });
     }

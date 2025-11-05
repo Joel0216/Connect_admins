@@ -27,13 +27,13 @@
                 }
             });
             if (!response.ok) {
-                throw new Error('Error al obtener eventos');
+                throw new Error(`Error al obtener eventos: ${response.statusText}`);
             }
             events = await response.json();
             renderEvents(events);
         } catch (error) {
             console.error('Error fetching events:', error);
-            alert('No se pudieron cargar los eventos.');
+            eventsTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">No se pudieron cargar los eventos. ${error.message}</td></tr>`;
         }
     };
 
@@ -159,11 +159,11 @@
                 }
             });
             if (response.ok) {
-                alert('Evento eliminado correctamente.');
+                // Podríamos usar un toast o una notificación más sutil
                 fetchData();
             } else {
                 const data = await response.json();
-                alert(data.message || 'Error al eliminar evento.');
+                alert(`Error al eliminar evento: ${data.message || response.statusText}`);
             }
         } catch (error) {
             console.error('Error deleting event:', error);

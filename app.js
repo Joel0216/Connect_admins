@@ -2,44 +2,69 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
 
 const app = express();
 
-app.use(cors());
+// Configuración de CORS para producción
+const whiteList = [process.env.FRONTEND_URL, 'http://localhost:3000']; // Añade la URL de tu frontend y localhost para desarrollo
+const corsOptions = {
+  origin: (origin, callback) => {
+    origin && !whiteList.includes(origin) ? callback(new Error('No permitido por CORS')) : callback(null, true);
+  }
+};
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Servir archivos estáticos desde la carpeta 'src/public'
 app.use(express.static(path.join(__dirname, 'src/public')));
 
+// --- Configuración de Swagger ---
+const swaggerOptions = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'JamConnect Admin API',
+      version: '1.0.0',
+      description: 'Documentación de la API para el panel de administración de JamConnect',
+    },
+    servers: [
+      {
+        url: `http://localhost:${process.env.PORT || 3000}`,
+        description: 'Servidor de Desarrollo'
+      },
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        }
+      }
+    },
+    security: [{ bearerAuth: [] }],
+  },
+  // Apunta a los archivos donde se documentarán los endpoints
+  apis: ['./src/routes/*.js'], 
+};
+
+const swaggerSpec = swaggerJsdoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 // Middleware para proteger rutas del frontend
 const { protect } = require('./src/middlewares/auth');
 
 // Rutas de la API
-const authRoutes = require('./src/routes/auth');
-const usuarioRoutes = require('./src/routes/usuarios');
-const perfilRoutes = require('./src/routes/perfiles');
-const instrumentoRoutes = require('./src/routes/instrumentos');
-const generoRoutes = require('./src/routes/generos');
-const muestraRoutes = require('./src/routes/muestras');
-const mensajeRoutes = require('./src/routes/mensajes');
-const referenciaRoutes = require('./src/routes/referencias');
-const eventoRoutes = require('./src/routes/eventos');
-const bloqueoRoutes = require('./src/routes/bloqueos');
-const reporteRoutes = require('./src/routes/reportes');
-const noteRoutes = require('./src/routes/notes'); // Importar rutas de notas
+const apiRouter = require('./src/routes'); // Importador central de rutas
+app.use('/api', apiRouter);
 
-app.use('/api/auth', authRoutes);
-app.use('/api/usuarios', usuarioRoutes);
-app.use('/api/perfiles', perfilRoutes);
-app.use('/api/instrumentos', instrumentoRoutes);
-app.use('/api/generos', generoRoutes);
-app.use('/api/muestras', muestraRoutes);
-app.use('/api/mensajes', mensajeRoutes);
-app.use('/api/referencias', referenciaRoutes);
-app.use('/api/eventos', eventoRoutes);
-app.use('/api/bloqueos', bloqueoRoutes);
-app.use('/api/reportes', reporteRoutes);
-app.use('/api/notes', noteRoutes); // Usar rutas de notas
+// Middleware de manejo de errores (debe ir después de las rutas)
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('¡Algo salió mal!');
+});
 
 // Redirigir la ruta raíz a la página de login
 app.get('/', (req, res) => {
