@@ -4,6 +4,7 @@ const path = require('path');
 require('dotenv').config();
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
+const db = require('./src/config/db'); // Importamos la configuración de la BD
 
 const app = express();
 
@@ -31,7 +32,7 @@ const swaggerOptions = {
     },
     servers: [
       {
-        url: `http://localhost:${process.env.PORT || 3000}`,
+    url: '/',
         description: 'Servidor de Desarrollo'
       },
     ],
@@ -78,6 +79,18 @@ app.get('/dashboard.html', protect, (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    // Hacemos una consulta simple para verificar la conexión a la BD al iniciar
+    await db.query('SELECT 1');
+    console.log('✅ ¡Conexión con la base de datos establecida correctamente!');
+    app.listen(PORT, () => {
+      console.log(`🚀 Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('❌ ¡No se pudo conectar a la base de datos!', error);
+    process.exit(1); // Detiene la aplicación si no se puede conectar a la BD
+  }
+};
+
+startServer();
