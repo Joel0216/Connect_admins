@@ -9,7 +9,8 @@ const db = require('./src/config/db'); // Importamos la configuración de la BD
 const app = express();
 
 // Configuración de CORS para producción
-const whiteList = [process.env.FRONTEND_URL, 'http://localhost:3000']; // Añade la URL de tu frontend y localhost para desarrollo
+// En producción, solo permitimos la URL del frontend. Para desarrollo, puedes añadir localhost.
+const whiteList = [process.env.FRONTEND_URL].concat(process.env.NODE_ENV === 'development' ? ['http://localhost:3000'] : []);
 const corsOptions = {
   origin: (origin, callback) => {
     origin && !whiteList.includes(origin) ? callback(new Error('No permitido por CORS')) : callback(null, true);

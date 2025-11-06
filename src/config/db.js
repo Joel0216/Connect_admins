@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   port: process.env.MYSQLPORT,
   waitForConnections: true,
   connectionLimit: 10,
+  connectTimeout: 20000, // 20 segundos para la conexión inicial
   queueLimit: 0,
   // Habilitamos keep-alive para evitar que el proxy de Railway cierre
   // las conexiones por inactividad.
@@ -17,6 +18,12 @@ const pool = mysql.createPool({
   // Solución para el error 'self-signed certificate'.
   // Esto asegura que la conexión esté cifrada pero deshabilita la verificación del certificado.
   ssl: { rejectUnauthorized: false }
+});
+
+// Manejador de errores para el pool. Esto evita que la aplicación crashee
+// por errores de conexión perdidos y ayuda a la recuperación.
+pool.on('error', (err) => {
+  console.error('❌ Error en el pool de la base de datos:', err);
 });
 
 module.exports = pool.promise();
