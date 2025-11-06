@@ -10,7 +10,10 @@ const app = express();
 
 // Configuración de CORS para producción
 // En producción, solo permitimos la URL del frontend. Para desarrollo, puedes añadir localhost.
-const whiteList = [process.env.FRONTEND_URL].concat(process.env.NODE_ENV === 'development' ? ['http://localhost:3000'] : []);
+const whiteList = [
+  process.env.FRONTEND_URL,
+  'https://jamconnect-admins-7cix.onrender.com' // Añade la URL de tu API
+].concat(process.env.NODE_ENV === 'development' ? ['http://localhost:3000'] : []);
 const corsOptions = {
   origin: (origin, callback) => {
     // Permitir peticiones sin 'origin' (como Postman o peticiones del mismo servidor)
