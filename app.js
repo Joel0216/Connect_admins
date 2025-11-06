@@ -13,7 +13,13 @@ const app = express();
 const whiteList = [process.env.FRONTEND_URL].concat(process.env.NODE_ENV === 'development' ? ['http://localhost:3000'] : []);
 const corsOptions = {
   origin: (origin, callback) => {
-    origin && !whiteList.includes(origin) ? callback(new Error('No permitido por CORS')) : callback(null, true);
+    // Permitir peticiones sin 'origin' (como Postman o peticiones del mismo servidor)
+    // y peticiones desde los dominios en la whitelist.
+    if (!origin || whiteList.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('No permitido por CORS'));
+    }
   }
 };
 app.use(cors(corsOptions));
