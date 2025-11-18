@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMConnect - Mi Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="bi bi-music-note-beamed"></i>
+            <h2>JAMConnect</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="home">
+                <i class="bi bi-house-door-fill nav-icon"></i>
+                <span class="nav-text">Inicio</span>
+            </a>
+            <a href="#" class="nav-item" data-section="search">
+                <i class="bi bi-search nav-icon"></i>
+                <span class="nav-text">Buscar Músicos</span>
+            </a>
+            <a href="#" class="nav-item" data-section="messages">
+                <i class="bi bi-chat-dots-fill nav-icon"></i>
+                <span class="nav-text">Mensajes</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <i class="bi bi-person-fill nav-icon"></i>
+                <span class="nav-text">Mi Perfil</span>
+            </a>
+            <a href="#" class="nav-item" data-section="events">
+                <i class="bi bi-calendar-event-fill nav-icon"></i>
+                <span class="nav-text">Eventos</span>
+            </a>
+            <a href="#" class="nav-item" data-section="notifications">
+                <i class="bi bi-bell-fill nav-icon"></i>
+                <span class="nav-text">Notificaciones</span>
+                <span class="badge">5</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <i class="bi bi-gear-fill nav-icon"></i>
+                <span class="nav-text">Configuración</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <i class="bi bi-box-arrow-right nav-icon"></i>
+                <span class="nav-text">Cerrar Sesión</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="header-search">
+                <input type="text" placeholder="Buscar músicos, instrumentos, géneros...">
+                <button class="btn-search"><i class="bi bi-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" title="Notificaciones">
+                    <i class="bi bi-bell-fill"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://via.placeholder.com/40" alt="Usuario" class="user-avatar">
+                    <span class="user-name" id="userName">Usuario</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area" id="contentArea">
+            <!-- Home Section -->
+            <section id="home-section" class="section active">
+                <h1>Bienvenido de vuelta, <span id="userNameWelcome">Músico</span>!</h1>
+                
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>Conexiones</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Mensajes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-star-fill"></i></div>
+                        <div class="stat-info">
+                            <h3>4.8</h3>
+                            <p>Calificación</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-calendar-event-fill"></i></div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Eventos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="section-content">
+                    <h2>Actividad Reciente</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                            <div class="activity-details">
+                                <p><strong>Carlos Rodríguez</strong> te envió un mensaje</p>
+                                <span class="activity-time">Hace 2 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="bi bi-star-fill"></i></div>
+                            <div class="activity-details">
+                                <p><strong>María García</strong> te dejó una referencia</p>
+                                <span class="activity-time">Hace 5 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="bi bi-eye-fill"></i></div>
+                            <div class="activity-details">
+                                <p><strong>Juan López</strong> vio tu perfil</p>
+                                <span class="activity-time">Hace 1 día</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Musicians -->
+                <div class="section-content">
+                    <h2>Músicos Sugeridos</h2>
+                    <div class="musicians-grid">
+                        <div class="musician-card">
+                            <img src="https://via.placeholder.com/100" alt="Músico">
+                            <h3>Ana Martínez</h3>
+                            <p><i class="bi bi-music-note"></i> Guitarrista • Rock</p>
+                            <div class="musician-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <button class="btn-primary-small">Contactar</button>
+                        </div>
+                        <div class="musician-card">
+                            <img src="https://via.placeholder.com/100" alt="Músico">
+                            <h3>Pedro Sánchez</h3>
+                            <p><i class="bi bi-music-note"></i> Baterista • Jazz</p>
+                            <div class="musician-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                            </div>
+                            <button class="btn-primary-small">Contactar</button>
+                        </div>
+                        <div class="musician-card">
+                            <img src="https://via.placeholder.com/100" alt="Músico">
+                            <h3>Laura Torres</h3>
+                            <p><i class="bi bi-music-note"></i> Vocalista • Pop</p>
+                            <div class="musician-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <button class="btn-primary-small">Contactar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section id="search-section" class="section">
+                <h1>Buscar Músicos</h1>
+                <div class="search-filters">
+                    <select class="filter-select">
+                        <option>Instrumento</option>
+                        <option>Guitarra</option>
+                        <option>Batería</option>
+                        <option>Piano</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Género</option>
+                        <option>Rock</option>
+                        <option>Jazz</option>
+                        <option>Pop</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Nivel</option>
+                        <option>Principiante</option>
+                        <option>Intermedio</option>
+                        <option>Avanzado</option>
+                    </select>
+                    <button class="btn-primary">Buscar</button>
+                </div>
+                <div class="search-results">
+                    <p class="text-muted">Usa los filtros para encontrar músicos</p>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages-section" class="section">
+                <h1>Mensajes</h1>
+                <div class="messages-container">
+                    <div class="conversations-list">
+                        <div class="conversation-item active">
+                            <img src="https://via.placeholder.com/50" alt="Usuario">
+                            <div class="conversation-info">
+                                <h4>Carlos Rodríguez</h4>
+                                <p>¿Sigues disponible para el ensayo?</p>
+                            </div>
+                            <span class="conversation-time">14:30</span>
+                        </div>
+                        <div class="conversation-item">
+                            <img src="https://via.placeholder.com/50" alt="Usuario">
+                            <div class="conversation-info">
+                                <h4>María García</h4>
+                                <p>Gracias por la colaboración!</p>
+                            </div>
+                            <span class="conversation-time">Ayer</span>
+                        </div>
+                    </div>
+                    <div class="chat-area">
+                        <div class="chat-header">
+                            <img src="https://via.placeholder.com/40" alt="Usuario">
+                            <h3>Carlos Rodríguez</h3>
+                        </div>
+                        <div class="chat-messages">
+                            <div class="message received">
+                                <p>Hola! ¿Cómo estás?</p>
+                                <span class="message-time">14:25</span>
+                            </div>
+                            <div class="message sent">
+                                <p>Muy bien, gracias! ¿Y tú?</p>
+                                <span class="message-time">14:27</span>
+                            </div>
+                            <div class="message received">
+                                <p>¿Sigues disponible para el ensayo?</p>
+                                <span class="message-time">14:30</span>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Escribe un mensaje...">
+                            <button class="btn-send">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="section">
+                <h1>Mi Perfil</h1>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <img src="https://via.placeholder.com/150" alt="Foto de perfil" class="profile-photo">
+                        <div class="profile-info">
+                            <h2 id="profileName">Tu Nombre</h2>
+                            <p id="profileEmail">tu@email.com</p>
+                            <div class="profile-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                (4.8)
+                            </div>
+                            <button class="btn-primary"><i class="bi bi-pencil-fill"></i> Editar Perfil</button>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <h3>Instrumentos</h3>
+                        <div class="tags">
+                            <span class="tag">Guitarra</span>
+                            <span class="tag">Piano</span>
+                        </div>
+                        <h3>Géneros</h3>
+                        <div class="tags">
+                            <span class="tag">Rock</span>
+                            <span class="tag">Jazz</span>
+                            <span class="tag">Blues</span>
+                        </div>
+                        <h3>Disponibilidad</h3>
+                        <p>Lunes, Miércoles, Viernes (Tarde, Noche)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events-section" class="section">
+                <h1>Eventos</h1>
+                <button class="btn-primary mb-3"><i class="bi bi-plus-circle-fill"></i> Crear Evento</button>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="event-day">15</span>
+                            <span class="event-month">DIC</span>
+                        </div>
+                        <div class="event-info">
+                            <h3>Jam Session en el Centro</h3>
+                            <p><i class="bi bi-geo-alt-fill"></i> Centro Cultural</p>
+                            <p><i class="bi bi-people-fill"></i> 12 participantes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications-section" class="section">
+                <h1>Notificaciones</h1>
+                <div class="notifications-list">
+                    <div class="notification-item unread">
+                        <div class="notification-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                        <div class="notification-content">
+                            <p><strong>Carlos Rodríguez</strong> te envió un mensaje</p>
+                            <span class="notification-time">Hace 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon"><i class="bi bi-star-fill"></i></div>
+                        <div class="notification-content">
+                            <p><strong>María García</strong> te dejó una referencia</p>
+                            <span class="notification-time">Hace 5 horas</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="section">
+                <h1>Configuración</h1>
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3>Cuenta</h3>
+                        <button class="btn-secondary">Cambiar Contraseña</button>
+                        <button class="btn-secondary">Configurar Privacidad</button>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Notificaciones</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                            Notificaciones por email
+                        </label>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                            Notificaciones push
+                        </label>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Zona Peligrosa</h3>
+                        <button class="btn-danger">Eliminar Cuenta</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>

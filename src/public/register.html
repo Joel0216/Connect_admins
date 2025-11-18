@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - JAMConnect Admin</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container-split">
+        <!-- Panel Izquierdo - Información -->
+        <div class="auth-panel-left">
+            <div class="auth-panel-content">
+                <div class="auth-logo">
+                    <h2>🎵 JAMConnect</h2>
+                    <p class="auth-tagline">Admin Panel</p>
+                </div>
+                <h1 class="auth-panel-title">Conecta con músicos de todo el mundo</h1>
+                <p class="auth-panel-description">
+                    Administra la plataforma que une a músicos, bandas y profesionales de la industria musical.
+                </p>
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <span class="feature-icon">👥</span>
+                        <span>Gestión de usuarios</span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="feature-icon">🎸</span>
+                        <span>Perfiles de músicos</span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="feature-icon">📊</span>
+                        <span>Estadísticas en tiempo real</span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Seguridad avanzada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho - Formulario -->
+        <div class="auth-panel-right">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2>Crear Cuenta de Administrador</h2>
+                    <p>Completa el formulario para registrarte</p>
+                </div>
+
+                <!-- Formulario -->
+                <form id="registerForm" class="auth-form-modern" novalidate>
+                <!-- Campo Email -->
+                <div class="form-group">
+                    <label for="email">
+                        Correo Electrónico
+                        <span class="info-icon" data-field="email" tabindex="0" role="button" aria-label="Información sobre correo electrónico">ℹ</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        autocomplete="email"
+                        aria-required="true"
+                        aria-describedby="email-feedback email-counter"
+                    >
+                    <div id="email-feedback" class="validation-feedback" aria-live="polite"></div>
+                    <div id="email-counter" class="char-counter">0 / 255</div>
+                </div>
+
+                <!-- Campo Nombre Completo -->
+                <div class="form-group">
+                    <label for="fullName">
+                        Nombre Completo
+                        <span class="info-icon" data-field="fullName" tabindex="0" role="button" aria-label="Información sobre nombre completo">ℹ</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName"
+                        autocomplete="name"
+                        aria-required="true"
+                        aria-describedby="fullName-feedback fullName-counter"
+                    >
+                    <div id="fullName-feedback" class="validation-feedback" aria-live="polite"></div>
+                    <div id="fullName-counter" class="char-counter">0 / 255</div>
+                </div>
+
+                <!-- Campo Contraseña -->
+                <div class="form-group">
+                    <label for="password">
+                        Contraseña
+                        <span class="info-icon" data-field="password" tabindex="0" role="button" aria-label="Información sobre contraseña">ℹ</span>
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            autocomplete="new-password"
+                            aria-required="true"
+                            aria-describedby="password-feedback password-strength"
+                        >
+                        <button type="button" class="toggle-password" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                    <div id="password-strength" class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Débil</span>
+                    </div>
+                    <div id="password-feedback" class="validation-feedback" aria-live="polite"></div>
+                </div>
+
+                <!-- Campo Confirmar Contraseña -->
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirmar Contraseña
+                        <span class="info-icon" data-field="confirmPassword" tabindex="0" role="button" aria-label="Información sobre confirmar contraseña">ℹ</span>
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword"
+                            autocomplete="new-password"
+                            aria-required="true"
+                            aria-describedby="confirmPassword-feedback"
+                        >
+                        <button type="button" class="toggle-password" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                    <div id="confirmPassword-feedback" class="validation-feedback" aria-live="polite"></div>
+                </div>
+
+                <!-- Botón Submit -->
+                <button type="submit" id="submitBtn" class="btn-primary-modern" disabled>
+                    Crear Cuenta
+                </button>
+
+                <!-- Mensaje de Error Global -->
+                <div id="globalError" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+
+                <!-- Footer -->
+                <div class="auth-footer-modern">
+                    <p>¿Ya tienes cuenta de administrador? <a href="login.html">Inicia sesión aquí</a></p>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/validators/validator.js"></script>
+    <script src="js/validators/feedback.js"></script>
+    <script src="js/validators/tooltips.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

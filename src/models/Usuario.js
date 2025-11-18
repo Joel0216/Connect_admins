@@ -51,6 +51,20 @@ const Usuario = {
   delete: async (id) => {
     const [result] = await db.execute('DELETE FROM Usuarios WHERE id_usuario = ?', [id]);
     return result.affectedRows;
+  },
+  updateLastAccess: async (id) => {
+    const [result] = await db.execute(
+      'UPDATE Usuarios SET fecha_ultimo_acceso = NOW() WHERE id_usuario = ?',
+      [id]
+    );
+    return result.affectedRows;
+  },
+  checkEmailExists: async (email) => {
+    const [rows] = await db.execute(
+      'SELECT COUNT(*) as count FROM Usuarios WHERE correo_electronico = ?',
+      [email.toLowerCase()]
+    );
+    return rows[0].count > 0;
   }
 };
 

@@ -94,13 +94,18 @@ const startServer = async () => {
     // Hacemos una consulta simple para verificar la conexión a la BD al iniciar
     await db.query('SELECT 1');
     console.log('✅ ¡Conexión con la base de datos establecida correctamente!');
-    app.listen(PORT, () => {
-      console.log(`🚀 Server is running on port ${PORT}`);
-    });
   } catch (error) {
-    console.error('❌ ¡No se pudo conectar a la base de datos!', error);
-    process.exit(1); // Detiene la aplicación si no se puede conectar a la BD
+    console.warn('⚠️  No se pudo conectar a la base de datos. El servidor iniciará de todos modos para ver las páginas estáticas.');
+    console.warn('   Las funcionalidades que requieren base de datos no funcionarán.');
   }
+  
+  // Iniciar el servidor independientemente de la conexión a la BD
+  app.listen(PORT, () => {
+    console.log(`🚀 Server is running on port ${PORT}`);
+    console.log(`📱 Landing page: http://localhost:${PORT}/`);
+    console.log(`🔐 Login: http://localhost:${PORT}/login.html`);
+    console.log(`📝 Registro: http://localhost:${PORT}/register.html`);
+  });
 };
 
 startServer();
